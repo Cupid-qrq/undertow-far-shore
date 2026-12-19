@@ -1,0 +1,61 @@
+{
+  "min": {
+    "speaker": "Serena",
+    "base": "二十九岁的女船长，明朗坚韧的成年女性，中音区，自然的普通话对白。",
+    "actor_only": true
+  },
+  "egret": {
+    "speaker": "Vivian",
+    "base": "成熟女领航员利落爽朗的女声，清楚的普通话，和熟悉的搭档在通话。",
+    "actor_only": true
+  },
+  "dad": {
+    "speaker": "Uncle_Fu",
+    "base": "四十多岁的父亲，醇厚温暖的男中音，平实自然的普通话，生活中的对话。",
+    "actor_only": true
+  },
+  "kid": {
+    "speaker": "Serena",
+    "base": "中国十二岁小女孩，清脆稚嫩的童声，标准普通话，真实自然的语气。",
+    "actor_only": false
+  },
+  "ferry": {
+    "speaker": "Dylan",
+    "base": "一位年轻男船员，声音被风吹得有些沙哑，用普通话向岸台求助。",
+    "actor_only": false
+  },
+  "lamp": {
+    "speaker": "Eric",
+    "base": "风里跑来的男灯匠，中年人的嗓音，真诚朴实。"
+  },
+  "warden": {
+    "speaker": "Ryan",
+    "base": "低沉有磁性的成熟男声，中文普通话，独自守候了许多年的记录员。"
+  },
+  "ark": {
+    "speaker": "Sohee",
+    "base": "温柔而成熟的女档案管理员，语气亲切，中文普通话。"
+  },
+  "cook": {
+    "speaker": "Eric"
+  },
+  "fair": {
+    "speaker": "Dylan"
+  },
+  "frost": {
+    "speaker": "Aiden"
+  },
+  "line": {
+    "speaker": "Vivian",
+    "base": "乘务员用标准普通话向旅客报站，清楚自然、稍快的服务语调。"
+  },
+  "post": {
+    "speaker": "Serena"
+  },
+  "guard": {
+    "speaker": "Aiden"
+  },
+  "tea": {
+    "speaker": "Uncle_Fu"
+  }
+}

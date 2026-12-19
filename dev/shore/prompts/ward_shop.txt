@@ -1,0 +1,15 @@
+Use case: illustration / environment texture atlas.
+Artwork for a narrative first-person game set on the Chinese coast. A single square texture atlas containing EXACTLY NINE independent, equal SQUARE illuminated graphic artworks in a precise 3-by-3 grid, edge-to-edge fills each cell out to its boundaries, no gutters, no empty space, no outside margins, no overlapping content. They are brightly coloured illustrated electric shop signs and movie posters of an alternate near-future Chinese harbour city. 2D graphic art only, perfectly straight-on line art/paintings, no photographed buildings or light fixtures, no screen mockup or frames. Treat EACH of the nine squares as a striking standalone print on a wall. Vary contrast, colour and composition between the cells. Dynamic art deco hand lettering in Chinese, retro Chinese 80s and 90s print design with slight halftone grain, speckled ink and screen-print imperfections, huge premium billboard clarity and craft. Each artwork has one very short title, absolutely no other writing or markings. 
+TOP ROW from left: 
+1. neon red giant prawn, curled shrimp and turquoise waves against midnight ultramarine, brush title "虾王".
+2. beautiful short haired adult East Asian woman looking up, peach and violet sky, silver koi flying across the sky, large cream title "潮汐".
+3. vivid scarlet background, a massive cream-white line drawing of a steaming bowl of noodles with chopsticks and bold white title "海鲜面".
+MIDDLE ROW:
+4. Beautiful monumental golden yellow and blue huge leaping koi encircled in turquoise electric water against dark navy ornamental flowing waves, NO TEXT.
+5. Warm butter-yellow graphic of green milk tea two little white kittens and a red sun, green calligraphy "阿嬷茶".
+6. A pale crane against blood orange and midnight blue, wire cables and powerlines, elegant script "归来".
+BOTTOM ROW:
+7. Blue and ivory commuter train sweeping across an indigo sunset sea on a curved sky track, clean geometry and thick red orange sunrise, title "蓝线".
+8. Gorgeous realistic retro movie advertisement of massive luminous orange sun behind a diver in a white helmet and orange suit, turquoise night sea, bold text "海上影院".
+9. Bright green jade background with the black and red filled outline of a fresh mackerel, coins and bold warm ivory text "鱼市".
+Use correct legible Chinese for each title. No Latin characters, no logo, no brand name, no tiny text, no empty space, no frame, no white seams or borders.

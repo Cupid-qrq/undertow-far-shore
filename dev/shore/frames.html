@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>逆潮 · 远岸　｜　实机帧时间</title>
+<link rel="icon" href="data:image/svg+xml;base64,__CREST__">
+<style>
+@font-face{font-family:Cond;src:url(data:font/ttf;base64,__FONT__)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#06171c;--deep:#0b2228;--paper:#faefda;--dust:#adc1bc;--sky:#61e8dc;--gold:#f7c984;--red:#ff8254;--wire:#284047;--face:"Microsoft YaHei",system-ui,sans-serif;--serif:"Songti SC","STSong","SimSun",serif}
+body{margin:0 auto;background:var(--bg);color:var(--paper);font:14px/1.6 var(--face);max-width:1780px;padding:0 clamp(24px,5vw,96px) 40px}
+body,button,select{font-variant-numeric:tabular-nums}
+button,select,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:hover,a:hover,summary:hover{color:var(--gold)}
+h1,h2,p,figure,dl,dd{margin:0}
+h1,h2{font-family:var(--serif);line-height:1.2}
+header,nav,.bar,.brand,.caps,.metric,.hardware,.run,.timeRow,.labels,.end,.plotTitle,.unit,.place,.profile{display:flex;align-items:center}
+header,.bar,.end,.plotTitle,.labels{justify-content:space-between}
+header{min-height:78px;gap:16px;border-bottom:1px solid var(--wire)}
+header .brand{gap:12px}
+.brand img{width:39px;height:39px}
+.brand h1{font-size:24px;letter-spacing:.12em;white-space:nowrap}
+.caps,.unit,.id,.value,.idx,.hardware strong,.timeRow output,.score,.scale b{font-family:Cond,system-ui,sans-serif;font-weight:normal}
+.caps{font-size:14px;letter-spacing:.18em;color:var(--dust);gap:12px;white-space:nowrap}
+.edition{font:13px Cond;letter-spacing:.18em;color:var(--gold)}
+.bar{margin:30px 0 26px;gap:20px}
+.bar p{color:var(--dust);margin:6px 0 0;font-size:13px}
+.bar h2{font-size:clamp(24px,2.35vw,38px);letter-spacing:.06em}
+nav{gap:8px;flex-shrink:0}
+.hardware{justify-content:center;padding:10px 17px;gap:11px;border:1px solid var(--wire);text-align:left;white-space:nowrap}
+.hardware i{width:10px;height:10px;border-radius:50%;border:1px solid var(--dust)}
+.hardware strong{display:block;font-size:18px;letter-spacing:.06em;line-height:1.1}
+.hardware span small{display:block;font-size:12px;color:var(--dust);margin-top:2px}
+.hardware[aria-pressed=true]{border-color:var(--sky);background:#0e3033;color:var(--sky)}
+.hardware[aria-pressed=true] i{background:var(--sky);border-color:transparent;box-shadow:0 0 .55rem #5bdfce77}
+main{display:grid;grid-template-columns:clamp(265px,24%,372px) minmax(0,1fr);gap:clamp(22px,3.2vw,70px);align-items:start}
+aside{min-width:0}
+.modes{display:flex;border-bottom:1px solid var(--wire);margin-bottom:10px}
+.modes button{width:50%;padding:10px 4px 14px;color:var(--dust);font-size:15px;position:relative}
+.modes button[aria-pressed=true]{color:var(--gold)}
+.modes button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;background:var(--red);height:3px}
+.modes small{font:15px Cond;letter-spacing:.1em;margin-left:.48em}
+#places{max-height:535px;overflow:auto;scrollbar-width:thin;scrollbar-color:#345055 transparent;padding-right:3px}
+.place{position:relative;width:100%;text-align:left;gap:13px;padding:12px 10px 12px 9px;border-bottom:1px solid var(--wire);border-left:3px solid transparent}
+.place img{width:clamp(54px,6.2vw,92px);aspect-ratio:1.57;object-fit:cover}
+.place b{font-weight:500;letter-spacing:.08em;white-space:nowrap}
+.place small{display:block;color:var(--dust);font-size:12px}
+.score{margin-left:auto;font-size:21px;line-height:1.1;align-self:center;text-align:right}
+.score em{display:block;font:11px Cond;letter-spacing:.08em;color:var(--dust);margin-top:5px}
+.place[aria-current=true]{background:#14333a;border-left-color:var(--red);color:var(--gold)}
+.place:focus-visible{outline-offset:-2px}
+.rule{font-size:12px;line-height:1.85;color:var(--dust);margin:17px 5px}
+.panel{min-width:0}
+.hero{display:flex;position:relative;isolation:isolate;overflow:hidden;align-items:center;justify-content:space-between;padding:24px clamp(22px,3vw,60px);background:var(--deep);min-height:clamp(150px,19vh,250px)}
+.hero img{z-index:-2;position:absolute;right:0;top:0;width:90%;height:100%;object-fit:cover;object-position:55% 49%}
+.hero:after{content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(90deg,#0b2228 10%,#0b2228df 27%,#0b222879 50%,#0b22280d 87%),linear-gradient(0deg,#04161d75,transparent 50%)}
+.hero h2{font-size:clamp(38px,3.9vw,68px);margin:9px 0 11px;letter-spacing:.09em;text-shadow:0 3px 6px #04131755}
+.hero .caps{color:var(--gold);font-size:15px}
+.hero p{font-size:13px;letter-spacing:.08em;text-shadow:0 1px 4px #000}
+.hero small{position:absolute;right:14px;bottom:10px;font-size:12px;text-shadow:0 1px 4px #011}
+.run{justify-content:flex-start;gap:6px}
+.run button{padding:4px 10px;color:var(--dust);letter-spacing:.08em;border-bottom:2px solid transparent}
+.run button[aria-pressed=true]{border-color:var(--red);color:var(--paper);background:#092226c9}
+.run[hidden],#limitNote[hidden]{display:none}
+dl{display:grid;grid-template-columns:1.2fr repeat(3,1fr);padding:21px 0;border-bottom:1px solid var(--wire)}
+dl div{padding:0 8px 0 clamp(12px,2.1vw,42px);border-left:1px solid var(--wire)}
+dl div:first-child{padding-left:0;border:0}
+dt{font-size:13px;color:var(--dust);letter-spacing:.08em}
+dd{font:clamp(36px,3.1vw,59px)/1.05 Cond;margin-top:5px}
+dd small{font:15px Cond;letter-spacing:.06em;color:var(--dust);margin-left:6px}
+dl div:first-child dd{color:var(--sky)}
+#miss{color:var(--gold)}
+.plotTitle{margin-top:21px;gap:10px}
+.plotTitle .name{font-size:16px;letter-spacing:.06em}
+.scale{display:flex;align-items:center;gap:5px}
+.scale b{font-size:15px;color:var(--dust);margin:0 3px;letter-spacing:.03em}
+.scale button,.timeRow button{padding:3px 11px;border:1px solid var(--wire);font-size:13px;color:var(--dust)}
+.scale button[aria-pressed=true],.timeRow button:hover{border-color:var(--gold);color:var(--gold)}
+.chart{position:relative;height:clamp(177px,23vh,320px);margin:9px 0 0}
+canvas,.chart input{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chart input{width:calc(100% - 52px);left:48px;margin:0;opacity:0;cursor:crosshair;touch-action:pan-y}
+.chart:focus-within{outline:1px solid var(--sky)}
+.timeRow{gap:18px;justify-content:space-between;min-height:40px;border-bottom:1px solid var(--wire);padding:0 0 12px;margin-top:4px}
+.timeRow button{padding:4px 9px;white-space:nowrap}
+.timeRow output{color:var(--sky);font-size:17px;letter-spacing:.046em}
+#pointNote{color:var(--dust);font-size:12px}
+.end{gap:16px;color:var(--dust);margin-top:12px;font-size:12px}
+.end a{color:var(--gold);white-space:nowrap;text-decoration:none;border-bottom:1px solid}
+footer{border-top:1px solid var(--wire);padding-top:14px;margin-top:28px;color:var(--dust);font-size:13px;line-height:1.95}
+footer summary{cursor:pointer;color:var(--paper);width:fit-content}
+footer p{max-width:94em;margin-top:8px}
+#mark{font:12px/1.7 Consolas,monospace;overflow-wrap:anywhere;display:block;margin-top:10px}
+@media(max-width:1020px){
+ body{padding-inline:26px}
+ .bar{flex-wrap:wrap;margin:22px 0 18px}
+ .bar p{display:none}
+ .place{gap:8px;padding:9px 6px}
+ main{grid-template-columns:224px minmax(0,1fr);gap:22px}
+ .place b{font-size:13px;letter-spacing:0}
+ .place img{width:46px}
+ .hardware{padding-inline:11px}
+ #pointNote{display:none}
+ .score{font-size:18px}
+}
+@media(max-width:820px){
+ body{padding-inline:20px}
+ header{min-height:64px}
+ .brand h1{font-size:20px}
+ .brand img{width:33px;height:33px}
+ .brand .caps{display:none}
+ main{display:flex;flex-direction:column;gap:16px}
+ aside,.panel{width:100%}
+ .bar{gap:14px;margin-bottom:6px}
+ .bar h2{font-size:25px}
+ #places{display:flex;gap:5px;overflow-x:auto;max-height:none;padding:0 0 6px}
+ #places{mask-image:linear-gradient(to right, var(--left,#000) 0,#000 18px,#000 calc(100% - 18px),var(--right,#000) 100%)}
+ .place{width:auto;flex-shrink:0;padding:7px 12px 7px 8px;gap:8px;border-bottom:0}
+ .place img{width:45px}
+ .score,.rule{display:none}
+ .hero{min-height:151px;padding:18px 20px}
+ .hero h2{font-size:34px}
+ dl{padding:16px 0}
+ nav{width:100%}
+ .hardware{flex:1;padding:8px}
+ .modes button{padding:8px 0 11px}
+ .chart{height:190px}
+}
+@media(max-width:565px){
+ body{padding-inline:15px}
+ header .edition{font-size:11px;letter-spacing:.11em}
+ .hardware{gap:6px}
+ .hardware i{width:7px;height:7px}
+ .hardware span small{font-size:11px}
+ .hardware strong{font-size:16px;letter-spacing:.03em}
+ .hero h2{font-size:31px}
+ .hero .caps{font-size:12px}
+ .hero p{font-size:12px}
+ .hero small{display:none}
+ dl{grid-template-columns:1fr 1fr;gap:14px}
+ dl div:nth-child(3){padding-left:0;border:none}
+ dt{font-size:12px}
+ dd{font-size:32px}
+ .plotTitle{margin-top:16px}
+ .plotTitle .name{font-size:14px}
+ .scale{gap:3px}
+ .scale button{padding:3px 7px}
+ .scale b{margin-right:0}
+ .timeRow{gap:4px}
+ .timeRow output{font-size:15px;letter-spacing:.01em}
+ #details{word-break:normal}
+}
+@media(max-width:365px){
+ header{gap:8px}header .brand{gap:7px}header .edition{white-space:nowrap;font-size:10px;letter-spacing:.025em}
+ .hardware{padding:8px 3px}
+ .hardware i,.scale b{display:none}
+ .timeRow output{font-size:14px}
+ .timeRow button{font-size:12px;padding:3px 5px}
+}
+@media(min-width:821px) and (max-height:790px){
+ header{min-height:56px}
+ .brand img{width:32px;height:32px}.brand h1{font-size:21px}
+ .bar{margin:13px 0 14px}.bar h2{font-size:25px}.bar p{margin-top:4px;font-size:12px}
+ .hardware{padding-block:7px}
+ .hero{min-height:137px;padding:12px 28px}
+ .hero h2{font-size:36px;margin:4px 0}
+ .hero .caps{font-size:13px}.run button{padding:3px 9px}
+ dl{padding-block:13px}dd{font-size:36px;line-height:1}
+ .plotTitle{margin-top:11px}.chart{height:clamp(150px,23vh,185px);margin-top:4px}
+ #places{max-height:401px}
+ .place{padding-block:8px}.place img{width:63px}
+ .rule{margin:12px 2px}.end{margin-top:8px}footer{margin-top:14px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="data:image/svg+xml;base64,__CREST__" alt=""><h1>逆潮 · 远岸</h1><span class="caps"> /　 FAR SHORE</span></div>
+ <div class="edition">RENDER LOG　 /　 02</div>
+</header>
+<section class="bar">
+ <div><h2>实机帧时间</h2><p>Windows x64　/　Vulkan Forward+　/　原生比例　/　无帧率上限</p></div>
+ <nav aria-label="切换测试配置" id="devices"></nav>
+</section>
+<main>
+ <aside>
+   <div class="modes"><button data-mode="action">实战片段 <small>06</small></button><button data-mode="view">固定机位 <small>48</small></button></div>
+   <div id="places" role="group" aria-label="选择场景"></div>
+   <p class="rule" id="rule"></p>
+ </aside>
+ <article class="panel" aria-label="当前场景的采样数据">
+   <div class="hero">
+     <img id="photo" alt="">
+     <div><div class="caps" id="kicker"></div><h2 id="region"></h2><p id="length"></p><div class="run" id="views" role="group" aria-label="机位"></div></div>
+     <small>场景参考图</small>
+   </div>
+   <dl aria-live="polite">
+     <div><dt>平均帧率</dt><dd><span id="fps">—</span><small>FPS</small></dd></div>
+     <div><dt>帧间隔 P95</dt><dd><span id="p95">—</span><small>ms</small></dd></div>
+     <div><dt>帧间隔 P99</dt><dd><span id="p99">—</span><small>ms</small></dd></div>
+     <div><dt id="limitNote"></dt><dd><span id="miss">—</span><small>帧</small></dd></div>
+   </dl>
+   <div class="plotTitle"><span class="name">逐帧间隔</span>
+     <div class="scale" id="target" role="group" aria-label="参考帧率"><b>参考</b><button>60</button><button>90</button><button>120</button><b>FPS</b></div>
+   </div>
+   <figure>
+     <div class="chart"><canvas id="chart" aria-hidden="true"></canvas><input type="range" min="0" step="1" id="seek" aria-label="逐帧查看"></div>
+     <figcaption class="timeRow"><output id="value" for="seek"></output><span id="pointNote">移动指针或用方向键逐帧查看</span><button id="peak">定位最慢帧</button></figcaption>
+   </figure>
+   <div class="end"><span id="details"></span><a id="raw">下载原始数据 ↓</a></div>
+ </article>
+</main>
+<footer>
+ <details><summary>采样条件与读图说明</summary>
+  <p id="how"></p>
+  <p>实战采用脚本操作，保留任务、机体、界面、特效和声音，在预热并开始发射后计时。同一路线按固定帧数取样，不同设备的实战时长和场景进度可能不同。固定机位暂停敌人与任务，保留天气、场景动画与手持装备。照片用于辨认地点，曲线以对应采样文件为准。</p>
+  <p>相邻两帧的间隔越短，画面更新越快。平均帧率等于帧数除以总采样时长。P95 为从小到大排序后约 95% 位置的间隔，P99 更靠近最慢的部分。虚线标示选定帧率对应的单帧时间，橙点为超时帧。更改参考线只影响读图，不会改变设置。图形处理器的中位耗时由引擎单独计时。</p>
+  <p>同一台笔记本上的两组设置采用不同画质和分辨率，适合评估各自的使用场景。屏幕外渲染，关闭垂直同步和帧率上限，使用虚拟声音输出。未计入首次载入、预热和真实显示延迟。设备供电、散热与后台任务都会影响结果。</p>
+  <code id="mark"></code>
+ </details>
+</footer>
+<script type="application/json" id="plates">__PLATES__</script>
+<script type="application/json" id="records">__DATA__</script>
+<script>
+/*__READER__*/
+</script>
+</body>
+</html>

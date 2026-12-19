@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>逆潮 · 远岸 ｜ 白鹭号放映室</title>
+<link rel="icon" href="game/art/crest.svg">
+<style>
+/*__CSS__*/
+/*__MOTION_CSS__*/
+/*__RADIO_CSS__*/
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="glyphs"><defs>
+<symbol id="egret" viewBox="0 0 64 42"><path d="M2 8c10 0 21 5 28 12L21 4c9 3 15 9 19 16l10-6 10 2-8 1c-4 4-5 11-13 12H25l-10 6 5-7C14 22 11 16 2 8Z" fill="currentColor"/><path d="M5 38h50M43 34h18" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor"/></symbol>
+<symbol id="forth" viewBox="0 0 24 24"><path d="M4 12h15m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-6-5 6 6 6-6M4 17v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 5v14l12-7ZM17 5h2v14h-2z" fill="currentColor"/></symbol>
+<symbol id="loop" viewBox="0 0 24 24"><path d="M2 12V9q0-3 3-3h15m-4-4 4 4-4 4M22 12v3q0 3-3 3H4m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</defs></svg>
+<header id="mast">
+  <button class="brand" data-tab="cinema" aria-label="白鹭号放映室">
+    <svg><use href="#egret"/></svg><span><b>白鹭号</b><small>EGRET &nbsp;/&nbsp; 17</small></span>
+  </button>
+  <nav aria-label="放映室导航">
+    <button data-tab="cinema" aria-current="page">放映室</button>
+    <button data-tab="motion">潮刃</button>
+    <button data-tab="radio">电台</button>
+    <button data-tab="archive">航行相册</button>
+    <button data-tab="music">唱片室</button>
+    <a href="output/pdf/UNDERTOW-FieldJournal.pdf" target="_blank" rel="noopener">航行手记<svg><use href="#out"/></svg></a>
+  </nav>
+  <div class="right">
+    <button id="audioTag" title="切换到唱片室" data-tab="music" hidden><span class="levels"><i></i><i></i><i></i><i></i></span><span id="statusTitle"></span></button>
+    <span id="offline">LOCAL EDITION</span>
+    <button id="fullscreen" aria-label="切换全屏" title="切换全屏"><svg><use href="#full"/></svg></button>
+  </div>
+</header>
+<main>
+ <section id="cinema" aria-label="放映室" class="room">
+   <div class="screen" aria-hidden="true"><img id="poster" alt="" src="game/shore/pictures/morrow.png" fetchpriority="high"><canvas id="salt"></canvas></div>
+   <div class="hero">
+       <div class="film-info"><i></i><span id="filmLabel"></span></div>
+       <h1><span class="sr">逆潮 · 远岸</span><img src="game/shore/pictures/current.png" alt=""><span class="seal">远<br>岸</span></h1>
+       <div class="english" lang="en">UNDERTOW<i></i><em>FAR SHORE</em></div>
+       <p id="pitch"></p>
+       <button class="watch" id="watch"><svg><use href="#play"/></svg><b id="watchTitle">播放预告</b><small id="watchTime"></small></button>
+   </div>
+   <aside class="filmFoot" aria-label="选择影片">
+     <div class="filmLine"><span class="eng">FEATURES</span><i></i><span class="counter">01 / 03</span></div>
+     <div id="films"></div>
+   </aside>
+ </section>
+ <section id="motion" class="room" aria-label="潮刃动作回放" hidden>
+   <div class="motionStage">
+     <div class="viewer">
+       <div class="motionHead">
+         <div class="lighting" role="group" aria-label="选择场景">
+           <button data-split="100">浮灯市</button><button data-split="50" aria-pressed="true">日夜对照</button><button data-split="0">燃灯屿</button>
+         </div>
+         <span class="eng">120 FPS　/　<span id="exposure">0047</span> <em>· 1584</em></span>
+       </div>
+       <div id="eye">
+         <video id="sourceFrames" preload="none" playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+         <canvas width="1280" height="720" id="splitFrame" aria-label="拖动中线，查看同一帧里浮灯市与燃灯屿的切刀动作"></canvas>
+         <input type="range" id="curtain" min="0" max="1000" value="500" aria-label="拖动分界线比较日夜">
+         <div id="meridian"><span><svg aria-hidden="true" viewBox="0 0 28 18"><path d="M9 3 3 9l6 6M19 3l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></span></div>
+         <button id="readKey" aria-label="重播本段"></button>
+       </div>
+       <div class="wave">
+         <canvas id="env" width="1584" height="68" aria-hidden="true"></canvas>
+         <input id="stepper" type="range" min="0" max="1583" value="46" aria-label="逐帧回放进度">
+       </div>
+       <div class="flight">
+          <div>
+            <button class="dir" id="motionPrevious" title="上一帧，左方向键" aria-label="上一帧"><svg class="reverse"><use href="#next"/></svg></button>
+            <button id="motionToggle" aria-label="播放回放" title="空格播放或暂停"><svg><use href="#play"/></svg></button>
+            <button class="dir" id="motionNext" title="下一帧，右方向键" aria-label="下一帧"><svg><use href="#next"/></svg></button>
+            <button id="motionLoop" aria-pressed="false" title="循环当前动作" aria-label="循环当前动作"><svg><use href="#loop"/></svg></button>
+          </div>
+          <div class="speeds" role="group" aria-label="回放速度">
+            <button data-rate=".25">¼×</button><button data-rate=".5" aria-pressed="true">½×</button><button data-rate="1">1×</button>
+          </div>
+       </div>
+     </div>
+     <aside class="shots">
+        <div class="sup">MOTION STUDY　/　07</div>
+        <h2>潮刃回放</h2>
+        <div id="collection" role="group" aria-label="八段动作"></div>
+        <div class="clipNote"><span id="inkNo" class="eng">01</span><p id="debrief"></p></div>
+     </aside>
+   </div>
+ </section>
+ <section id="radio" class="room radio" aria-label="海岸电台" hidden>
+   <div class="broadcast">
+     <div class="radioMural"><img src="game/shore/pictures/answer.png" alt="" loading="lazy"></div>
+     <div class="frequency" aria-hidden="true"><i></i><span>FM</span> 103.7 <span>MHz</span></div>
+     <div class="program">
+       <div class="sup" id="station">COASTAL RADIO　/　声 音 短 剧</div>
+       <h2 id="voiceTitle">那盏灯还亮着</h2>
+       <div class="lyric">
+        <div id="speaker"></div><p id="phrase"></p>
+       </div>
+       <div class="voiceLine">
+         <canvas id="carrier" width="1380" height="108" aria-hidden="true"></canvas>
+         <input id="signalSeek" type="range" aria-label="电台进度" min="0" max="10000" step="1" value="0">
+       </div>
+       <div class="tune">
+         <button id="voicePrev" title="上一段" aria-label="上一段"><svg class="reverse"><use href="#next"/></svg></button>
+         <button id="voicePlay" title="播放电台" aria-label="播放电台"><svg><use href="#play"/></svg></button>
+         <button id="voiceNext" title="下一段" aria-label="下一段"><svg><use href="#next"/></svg></button>
+         <time><span id="voiceTime">00:00</span> <em>/</em> <span id="voiceDuration">00:00</span></time>
+         <button id="voiceRepeat" aria-label="循环当前音频" aria-pressed="false" title="循环当前音频"><svg><use href="#loop"/></svg></button>
+         <a id="voiceDownload" download title="保存当前音频" aria-label="保存当前音频"><svg><use href="#save"/></svg></a>
+       </div>
+       <audio id="receiver" preload="none"></audio>
+     </div>
+   </div>
+   <aside class="stationDesk" aria-label="电台节目单">
+      <div class="archiveMode">
+        <button id="drama" aria-pressed="true">声音短剧</button>
+        <button id="allLines" aria-pressed="false">对白档案 <span>299</span></button>
+      </div>
+      <div id="dramaInfo">
+        <div class="programHead"><div class="sup">ON AIR　 /　 01 — 04</div><h3>海岸电台</h3></div>
+        <p>电台里有封信，收件人是林小满。<br>寄出这封信时，她才十二岁。</p>
+        <div id="scenes" aria-label="短剧分段"></div>
+        <a download="那盏灯还亮着.lrc" class="lyrics" href="media/FarShore/Voices.lrc">下载同步台词 <small>LRC</small><svg><use href="#save"/></svg></a>
+      </div>
+      <div id="archiveInfo" hidden>
+        <div id="safety">
+          <h3>完整对白</h3>
+          <p>这里能听到所有航程的录音，包含故事的不同结局。想保留悬念的话，可以先听短剧。</p>
+          <button id="unlock">展开全部对白 <svg><use href="#forth"/></svg></button>
+        </div>
+        <div id="directory" hidden>
+          <div class="selectors"><select aria-label="按角色筛选" id="role"></select><select aria-label="按航程筛选" id="location"></select></div>
+          <div class="searchVoices"><input type="search" id="lookUp" placeholder="搜台词或编号" aria-label="搜索台词或编号" autocomplete="off"><output id="matchTotal"></output><button id="resetRadio">重置</button></div>
+          <div id="airList" aria-label="对白列表"></div>
+        </div>
+      </div>
+      <div class="radioNote"><svg><use href="#egret"/></svg><span>白鹭号　/　普通话合成配音</span></div>
+   </aside>
+ </section>
+ <section id="archive" class="room roomArchive" aria-label="航行相册" hidden>
+   <div class="intro"><div><div class="sup">FIELD PHOTOGRAPHS</div><h2>航行相册</h2></div><span class="negative" id="total"></span></div>
+   <div class="controls" id="filters" role="group" aria-label="按地点筛选"></div>
+   <div id="contact" class="contact"></div>
+   <div class="endnote"><svg><use href="#egret"/></svg>UNDERTOW &nbsp; / &nbsp; FAR SHORE</div>
+ </section>
+ <section id="music" aria-label="唱片室" class="room roomMusic" hidden>
+   <div class="soundMain">
+     <div class="deck">
+       <div class="sleeve"><div class="vinyl"></div><img src="media/FarShore/OST/cover.png" alt="专辑封面。一头蓝鲸从太阳前跃出海面。"></div>
+       <div class="trackTitle"><div><span class="sup" id="number">SIDE A  /  01</span><h2 id="now"></h2></div>
+          <button id="fidelity" title="切换音质">FLAC</button>
+       </div>
+       <div class="scrub"><time id="elapsed">00:00</time><input id="seek" type="range" min="0" max="1000" value="0" aria-label="音乐进度"><time id="duration">00:00</time></div>
+       <div class="transport">
+         <button id="loopBtn" aria-label="单曲循环" aria-pressed="false" title="单曲循环"><svg><use href="#loop"/></svg></button>
+         <button id="prev" aria-label="上一首"><svg class="reverse"><use href="#next"/></svg></button>
+         <button id="spin" aria-label="播放"><svg><use href="#play"/></svg></button>
+         <button id="nextBtn" aria-label="下一首"><svg><use href="#next"/></svg></button>
+         <a id="audiofile" download title="保存当前曲目" aria-label="保存当前曲目"><svg><use href="#save"/></svg></a>
+       </div>
+       <audio id="audio" preload="none"></audio>
+     </div>
+     <div class="trackSide">
+       <div class="trackHead"><div><div class="sup">ORIGINAL SOUNDTRACK</div><h2>远岸原声</h2></div><div class="negative" id="LPinfo"></div></div>
+       <div id="tracks"></div>
+     </div>
+   </div>
+ </section>
+</main>
+<dialog id="theater" aria-label="影片播放">
+  <div class="dialogbar"><button class="closing" data-close="theater" aria-label="关闭影片"><svg><use href="#cross"/></svg></button><b id="movieName"></b><button class="captionToggle" id="cc" aria-pressed="false" hidden>大字幕</button><a id="srt" class="take subtitleFile" title="保存中文字幕" download hidden>下载字幕<svg><use href="#save"/></svg></a><span class="eng">1920 × 1080　/　60 FPS</span></div>
+  <div class="frame"><video controls playsinline id="movie" preload="none"></video></div>
+  <div id="chapters" aria-label="影片分段"></div>
+</dialog>
+<dialog id="loupe" aria-label="放大照片">
+  <div class="dialogbar"><button class="closing" data-close="loupe" aria-label="关闭照片"><svg><use href="#cross"/></svg></button><b id="caption"></b><a class="take" id="take" download>保存原图<svg><use href="#save"/></svg></a></div>
+  <div class="frame"><img id="large" alt=""><button class="navSlide reverse" id="leftPic" aria-label="上一张"><svg><use href="#forth"/></svg></button><button class="navSlide" id="rightPic" aria-label="下一张"><svg><use href="#forth"/></svg></button></div>
+  <div class="panelindex" id="index"></div>
+</dialog>
+<div id="warn" role="status" hidden></div>
+<noscript>启用本地脚本后可以选择影片和原声。也可直接打开 media/FarShore 文件夹浏览。</noscript>
+<script>
+const DATA=/*__DATA__*/ {};
+/*__JS__*/
+/*__RADIO_JS__*/
+/*__MOTION_JS__*/
+</script>
+</body></html>

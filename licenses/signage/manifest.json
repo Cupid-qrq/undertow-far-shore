@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Ma Shan Zheng",
+    "use": "Brush",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/mashanzheng/MaShanZheng-Regular.ttf",
+    "original_sha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+    "missing": "鸮"
+  },
+  {
+    "name": "ZCOOL QingKe HuangYou",
+    "use": "Neon",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf",
+    "original_sha256": "54f0c0df4308cd74cd0f2fd3494ae054dbc4a1fd6fa7d71f4807eb4cdd8b4136",
+    "missing": "鸮"
+  },
+  {
+    "name": "ZCOOL XiaoWei",
+    "use": "Song",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolxiaowei/ZCOOLXiaoWei-Regular.ttf",
+    "original_sha256": "a42b620140f493db42f741351dfbf343c0936d58588ee8004b8b2a218d997ff1",
+    "missing": "鸮"
+  },
+  {
+    "name": "Noto Serif SC",
+    "use": "Book",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+    "original_sha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+    "missing": ""
+  },
+  {
+    "name": "ZCOOL KuaiLe",
+    "use": "Festival",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf",
+    "original_sha256": "812a6fc1fe54b6d73a419245c32dfeba8aa33104d5be90d1cf6af082007cb71d",
+    "missing": "鸮"
+  },
+  {
+    "name": "Long Cang",
+    "use": "Chalk",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/longcang/LongCang-Regular.ttf",
+    "original_sha256": "e5bf2c3f24ef2327c6f136d8f73e2f9dfdf44896fdbeb35a9515f44777bb91bc",
+    "missing": "鸮"
+  },
+  {
+    "name": "Zhi Mang Xing",
+    "use": "Ink",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/zhimangxing/ZhiMangXing-Regular.ttf",
+    "original_sha256": "644e0cae9b40f0b10ab729a01bd32032e3973bac22be3dccae01bf6ae7fde969",
+    "missing": "鸮"
+  }
+]

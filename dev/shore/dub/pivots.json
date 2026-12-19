@@ -1,0 +1,25 @@
+{
+  "min": [
+    "cast/o01--Serena--01",
+    "cast/b03--Serena--01",
+    "first/o05--01",
+    "first/d04--01",
+    "first/h02--02",
+    "cast/w14--Serena--01",
+    "first/r04--01"
+  ],
+  "egret": [
+    "first/b01--02",
+    "first/b05--02",
+    "first/b11--02",
+    "first/h01--02",
+    "first/b02--01",
+    "first/b08--01"
+  ],
+  "dad": [
+    "cast/o07--Uncle_Fu--01",
+    "first/w13--01",
+    "first/b15--02",
+    "first/w11--01"
+  ]
+}

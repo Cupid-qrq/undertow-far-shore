@@ -1,0 +1,9 @@
+# Preserve the bytes used by the editor, exporter and asset manifests.
+* -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.ttf binary
+*.glb binary
+*.bin binary
+*.ogg binary

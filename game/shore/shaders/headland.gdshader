@@ -1,0 +1,50 @@
+shader_type spatial;
+render_mode diffuse_burley,specular_schlick_ggx;
+uniform sampler2D beach : source_color,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D coral : source_color,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D earth : source_color,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D path : source_color,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D beach_n : hint_normal,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D coral_n : hint_normal,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D earth_n : hint_normal,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D path_n : hint_normal,filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D field : filter_linear_mipmap,repeat_enable;
+uniform float beach_scale=3.8;
+uniform float coral_scale=3.1;
+uniform float earth_scale=3.9;
+uniform float path_scale=3.3;
+uniform float gain=1.54;
+uniform float moisture=1.;
+uniform vec4 tint : source_color=vec4(1.);
+varying vec3 wp;
+varying vec4 weights;
+void vertex(){
+    wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+    weights=COLOR;
+}
+void fragment(){
+    vec2 t=wp.xz;
+    vec3 n=texture(field,t*.0225).rgb;
+    vec3 w=texture(field,t*.124).rgb;
+    vec2 warp=.043*(n.rg-.5)+.005*w.rg;
+    vec2 a=t/beach_scale+warp;
+    vec2 b=t/coral_scale-warp;
+    vec2 c=t/earth_scale+warp;
+    vec2 d=t/path_scale;
+    float damp=moisture*clamp((1.32-wp.y-n.x*.4)*.75,0.,1.);
+    float t1=smoothstep(.275,.72,weights.x+.61*(n.x+w.y-1.));
+    float t2=smoothstep(.27,.73,weights.y+.57*(n.z+w.x-1.));
+    float t3=smoothstep(.35,.71,weights.z+.48*(n.y+w.z-1.));
+    vec3 surf=mix(texture(beach,a).rgb,texture(coral,b).rgb,t1);
+    vec3 relief=mix(texture(beach_n,a).rgb,texture(coral_n,b).rgb,t1);
+    surf=mix(surf,texture(earth,c).rgb,t2);
+    relief=mix(relief,texture(earth_n,c).rgb,t2);
+    surf=mix(surf,texture(path,d).rgb,t3);
+    relief=mix(relief,texture(path_n,d).rgb,t3);
+    ALBEDO=surf*tint.rgb*(.61+.64*n.x+.17*w.g)*(1.-.31*damp)*gain;
+    ROUGHNESS=clamp(.58+t2*.13+n.y*.19-damp*.46-.47*t3*smoothstep(.42,.62,n.x),.102,.96);
+    NORMAL_MAP=relief;
+    NORMAL_MAP_DEPTH=.86*(1.-damp*.71);
+    AO=.645+.38*w.x;
+    SPECULAR=.32;
+}

@@ -1,0 +1,23 @@
+# Local toolchain and editor caches
+/.tools/
+/game/.godot/
+.venv*/
+__pycache__/
+*.py[cod]
+node_modules/
+.playwright-cli/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Local exports, recordings and test runs
+/build/
+/release/
+/qa/
+/media/
+/output/
+/tmp/
+/放映室.html
+/*.zip
+*.log
